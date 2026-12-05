@@ -412,7 +412,7 @@ int main() {
     queue<int> q;
 
     for (int i = 1; i <= 5; i++) {
-        q.push(i);
+        q.push(i);s
     }
 
     reverse(q);
