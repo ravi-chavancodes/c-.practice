@@ -569,66 +569,63 @@ int main() {
     */
 
     // sub tree of anoher tree
-bool isidentical(Node* root1,Node* root2){
-
- if (root1 == NULL&&root2==NULL)
-{
-    return true;
-}
-else if (root1 == NULL||root2==NULL)
-{
-    return false;
-}
 
 
-    if (root1->data != root2->data)
-    {
+bool isIdentical(Node* root1, Node* root2) {
+
+    if (root1 == NULL && root2 == NULL) {
+        return true;
+    }
+    else if (root1 == NULL || root2 == NULL) {
         return false;
     }
-    return isidentical(root1->left,root2->left)&&
-           isidentical(root1->right,root2->right);
-}
 
-bool issubtree(Node* root,Node* subroot){
-
-      if (root == NULL&&subroot==NULL)
-{
-    return true;
-}
-else if (root == NULL||subroot==NULL)
-{
-    return false;
-}
-
-
-    if (root->data == subroot->data)
-    {
-       isidentical(root,subroot);
+    if (root1->data != root2->data) {
+        return false;
     }
-    
-   int isleftsubtree = issubtree(root->left,subroot);
-   if (!isleftsubtree)
-   {
-    return issubtree(root->right,subroot);
-   }
-   
-   return true;
+
+    return isIdentical(root1->left, root2->left) &&
+           isIdentical(root1->right, root2->right);
 }
 
+bool isSubtree(Node* root, Node* subRoot) {
 
-int main(){
+    if (root == NULL && subRoot == NULL) {
+        return true;
+    }
+    else if (root == NULL || subRoot == NULL) {
+        return false;
+    }
 
-    vector<int>node = {1, 2, 4, -1, -1, 5, -1, -1, 3, -1, 6, -1, -1};
+    if (root->data == subRoot->data) {
 
-    Node* root = buildTree(node);
-    
-    Node* subroot   = new Node(2);
-    subroot ->left  = new Node(4);
-    subroot ->right = new Node(5);
+        if (isIdentical(root, subRoot)) {
+            return true;
+        }
+    }
 
-    issubtree(root,subroot);
+    bool isLeftSubtree = isSubtree(root->left, subRoot);
+
+    if (isLeftSubtree) {
+        return true;
+    }
+
+    bool isRightSubtree = isSubtree(root->right, subRoot);
+
+    return isRightSubtree;
+}
+
+int main() {
+
+    vector<int> nodes = {1, 2, 4, -1, -1, 5, -1, -1, 3, -1, 6, -1, -1};
+
+    Node* root = buildTree(nodes);
+
+    Node* subRoot = new Node(2);
+    subRoot->left = new Node(4);
+    subRoot->right = new Node(5);
+
+    cout << isSubtree(root, subRoot) << endl;
+
     return 0;
 }
-    
-
-
