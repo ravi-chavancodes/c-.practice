@@ -568,7 +568,7 @@ int main() {
 }
     */
 
-    // sub tree of anoher tree
+/*  // sub tree of anoher tree
 
 
 bool isIdentical(Node* root1, Node* root2) {
@@ -626,6 +626,18 @@ int main() {
     subRoot->right = new Node(5);
 
     cout << isSubtree(root, subRoot) << endl;
+
+    return 0;
+}
+
+*/
+
+// top view of a tree
+
+int main (){
+
+    vector<int>Nodes = {};
+    
 
     return 0;
 }
