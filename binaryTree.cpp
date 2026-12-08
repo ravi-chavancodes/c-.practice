@@ -1,6 +1,8 @@
 #include <iostream>
 #include <vector>
 #include <algorithm>
+#include <queue>
+#include <map>
 using namespace std;
 
 class Node {
@@ -634,10 +636,62 @@ int main() {
 
 // top view of a tree
 
+void topView(Node* root) {
+
+    if (root == NULL) {
+        return;
+    }
+
+    queue<pair<Node*, int>> Q;
+    map<int, int> m;
+
+    // Push root with horizontal distance 0
+    Q.push(make_pair(root, 0));
+
+    while (!Q.empty()) {
+
+        pair<Node*, int> curr = Q.front();
+        Q.pop();
+
+        Node* currNode = curr.first;
+        int currHD = curr.second;
+
+        // Add only the first node at each HD
+        if (m.count(currHD) == 0) {
+            m[currHD] = currNode->data;
+        }
+
+        // Process left child
+        if (currNode->left != NULL) {
+            pair<Node*, int> left =
+                make_pair(currNode->left, currHD - 1);
+
+            Q.push(left);
+        }
+
+        // Process right child
+        if (currNode->right != NULL) {
+            pair<Node*, int> right =
+                make_pair(currNode->right, currHD + 1);
+
+            Q.push(right);
+        }
+    }
+
+    // Print top view from left to right
+    for (auto it : m) {
+        cout << it.second << " ";
+    }
+
+    cout << endl;
+}
+
 int main (){
 
-    vector<int>Nodes = {};
-    
+    vector<int>Nodes = {1, 2, 4, -1, -1, 5, -1, -1, 3, -1, 6, -1, -1};
+    Node* root = buildTree(Nodes);
 
+    topView(root);
+    
     return 0;
 }
