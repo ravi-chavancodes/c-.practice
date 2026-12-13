@@ -698,3 +698,35 @@ int main (){
 
 */
 
+void kthhelper(Node* root , int k , int currentlevel){
+
+    if (root == NULL)
+    {
+      return;
+    }
+    
+    if (currentlevel == k)
+    {
+        cout<<root->data<<" ";
+        return ;
+    }
+    
+    kthhelper(root ->left , k , currentlevel+1);  // left
+    kthhelper(root ->right , k , currentlevel+1); // right
+}
+
+void kthvalue(Node* root , int k){
+
+    kthhelper(root , k , 1);
+    cout<<endl;
+
+}
+
+int main(){
+
+    vector<int>Nodes = {1, 2, 4, -1, -1, 5, -1, -1, 3, -1, 6, -1, -1};
+    Node* root = buildTree(Nodes);
+
+    kthvalue(root,3);
+    return 0;
+}
