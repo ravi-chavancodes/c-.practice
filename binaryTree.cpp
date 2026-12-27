@@ -735,5 +735,91 @@ int main(){
 
 */
 
+  // lca 
 
+// Build Binary Tree
+Node* buildTree(vector<int>& nodes, int& idx) {
 
+    idx++;
+
+    if (nodes[idx] == -1) {
+        return NULL;
+    }
+
+    Node* root = new Node(nodes[idx]);
+
+    root->left = buildTree(nodes, idx);
+    root->right = buildTree(nodes, idx);
+
+    return root;
+}
+
+// Find Root to Node Path
+bool rootToNodePath(Node* root, int n, vector<int>& path) {
+
+    if (root == NULL) {
+        return false;
+    }
+
+    path.push_back(root->data);
+
+    if (root->data == n) {
+        return true;
+    }
+
+    bool isLeft = rootToNodePath(root->left, n, path);
+    bool isRight = rootToNodePath(root->right, n, path);
+
+    if (isLeft || isRight) {
+        return true;
+    }
+
+    path.pop_back();
+
+    return false;
+}
+
+// Find Lowest Common Ancestor
+int LCA(Node* root, int n1, int n2) {
+
+    vector<int> path1;
+    vector<int> path2;
+
+    if (!rootToNodePath(root, n1, path1) ||
+        !rootToNodePath(root, n2, path2)) {
+        return -1;
+    }
+
+    int lca = -1;
+
+    for (int i = 0, j = 0;
+         i < path1.size() && j < path2.size();
+         i++, j++) {
+
+        if (path1[i] != path2[j]) {
+            return lca;
+        }
+
+        lca = path1[i];
+    }
+
+    return lca;
+}
+
+int main() {
+
+    vector<int> nodes = {
+        1, 2, 4, -1, -1, 5, -1, -1,
+        3, -1, 6, -1, -1
+    };
+
+    int idx = -1;
+
+    Node* root = buildTree(nodes, idx);
+
+    int n1 = 4, n2 = 5;
+
+    cout << "LCA = " << LCA(root, n1, n2) << endl;
+
+    return 0;
+}
