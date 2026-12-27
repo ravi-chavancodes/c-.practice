@@ -735,7 +735,7 @@ int main(){
 
 */
 
-/* // lca 
+/* // lca  O(n)
 
 // Build Binary Tree
 Node* buildTree(vector<int>& nodes, int& idx) {
