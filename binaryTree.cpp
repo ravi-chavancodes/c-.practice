@@ -875,7 +875,7 @@ int main() {
     int idx = -1;
     Node* root = buildTree(nodes, idx);
 
-    int n1 = 4, n2 = 5;
+    int n1 = 4, n2 = 6;
 
     cout << "LCA2 = "
          << LCA2(root, n1, n2)->data << endl;
