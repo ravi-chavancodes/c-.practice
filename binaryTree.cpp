@@ -826,7 +826,7 @@ int main() {
 
 */
 
- //    lca sc = O(1)sc 
+ /* //    lca sc = O(1)sc 
 
  //  Build Binary Tree
 Node* buildTree(vector<int>& nodes, int& idx) {
@@ -883,3 +883,5 @@ int main() {
     return 0;
 }
  
+*/
+
